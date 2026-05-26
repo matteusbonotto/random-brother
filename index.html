@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comunhão Semanal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <button id="manage-button" class="btn btn-secondary">Gerenciar pessoas</button>
+    </header>
+
+    <main class="main-stage">
+      <section id="poster-sheet" class="poster-sheet">
+        <br><br>
+        <div class="hero-panel">
+          <h2 class="hero-title">COMUNHÃO SEMANAL</h2>
+          <p class="hero-subtitle">CONFIRA O SEU IRMÃO DA SEMANA</p>
+        </div>
+
+        <div class="controls-panel">
+          <button id="generate-button" class="btn btn-primary">Gerar novos grupos</button>
+
+          <label class="switch-label">
+            <input id="same-sex-checkbox" type="checkbox" />
+            <span>Formar somente pares do mesmo sexo</span>
+          </label>
+
+          <div class="controls-row">
+            <div class="view-tabs" role="tablist" aria-label="Modo de visualização">
+              <button type="button" class="view-pill active" data-view="all">Todos</button>
+              <button type="button" class="view-pill" data-view="men">Só homens</button>
+              <button type="button" class="view-pill" data-view="women">Só mulheres</button>
+              <button type="button" class="view-pill" data-view="mixed">Misturados</button>
+              <button type="button" class="view-pill" data-view="individual">Individual</button>
+            </div>
+
+            <div class="export-panel controls-export-panel">
+              <button id="export-full" class="btn btn-secondary">Exportar visão completa</button>
+              <button id="export-current" class="btn btn-secondary">Exportar grupo atual</button>
+              <button id="export-each" class="btn btn-secondary">Exportar cada grupo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-panel">
+          <span id="group-count">Grupos: 0</span>
+          <span id="member-count">Membros ativos: 0</span>
+          <span id="selected-count">Modo: Todos</span>
+        </div>
+
+        <div id="group-warning" class="warning hidden" role="status"></div>
+
+        <div id="display-container" class="display-container">
+          <div id="group-display" class="group-display layout-large"></div>
+          <div id="individual-view" class="hidden">
+            <div class="individual-controls">
+              <button id="prev-group" class="btn btn-ghost" aria-label="Grupo anterior"><i class="fa-solid fa-chevron-left"></i></button>
+              <span id="individual-label">Grupo 1 de 1</span>
+              <button id="next-group" class="btn btn-ghost" aria-label="Próximo grupo"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div id="single-group-card" class="group-card-wrapper"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Gere grupos, ative o modo do mesmo sexo, exporte PNG e gerencie a lista de pessoas.</p>
+    </footer>
+  </div>
+
+  <div id="manage-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="manage-title">
+      <div class="modal-header">
+        <div>
+          <p class="modal-label">Administração</p>
+          <h3 id="manage-title">Gerenciar pessoas</h3>
+        </div>
+        <button class="btn btn-icon" data-action="close-modal" aria-label="Fechar painel"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="people-actions">
+          <button id="restore-button" class="btn btn-secondary">Restaurar lista original</button>
+          <button id="new-person-button" class="btn btn-primary">+ Nova pessoa</button>
+        </div>
+
+        <div class="people-list" id="people-list"></div>
+
+        <form id="person-form" class="person-form">
+          <h4 class="section-title">Adicionar ou editar pessoa</h4>
+          <div class="form-grid">
+            <label>
+              Nome
+              <input id="person-name" type="text" required />
+            </label>
+            <label>
+              Ocupação
+              <input id="person-role" type="text" value="Membro" />
+            </label>
+            <label>
+              Sexo
+              <select id="person-gender">
+                <option value="Feminino">Feminino</option>
+                <option value="Masculino">Masculino</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select id="person-status">
+                <option value="Ativo">Ativo</option>
+                <option value="Inativo">Inativo</option>
+              </select>
+            </label>
+            <label class="full-width">
+              URL da imagem
+              <input id="person-image" type="url" placeholder="https://..." />
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Salvar pessoa</button>
+            <button type="button" class="btn btn-ghost" data-action="clear-form">Limpar</button>
+          </div>
+          <input id="person-id" type="hidden" />
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="assets/data/defaultPeople.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Logo Comunhão Semanal</title>
+  <desc id="desc">Símbolo circular com pessoas conectadas representando comunhão.</desc>
+  <circle cx="80" cy="80" r="76" fill="#F8FAFB" stroke="#19817F" stroke-width="8"/>
+  <circle cx="80" cy="55" r="18" fill="#9F1F2C"/>
+  <circle cx="47" cy="93" r="16" fill="#19817F"/>
+  <circle cx="113" cy="93" r="16" fill="#D6AE4B"/>
+  <path d="M48 91C57 76 67 68 80 68C93 68 103 76 112 91" stroke="#153D3B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M50 114C60 101 70 95 80 95C90 95 100 101 110 114" stroke="#153D3B" stroke-width="8" stroke-linecap="round"/>
+</svg>
